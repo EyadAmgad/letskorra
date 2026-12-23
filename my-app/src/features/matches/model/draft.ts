@@ -3,7 +3,7 @@ import { Pitch } from '@/features/pitches';
 import { StringKey, tr } from '@/lib/i18n';
 import { t } from '@/lib/localized';
 
-import { Audience, Match, SkillLevel } from '../types';
+import { Match, SkillLevel } from '../types';
 
 export type MatchDraft = {
   title: string;
@@ -14,7 +14,6 @@ export type MatchDraft = {
   capacity: number;
   price: string;
   skillLevel: SkillLevel;
-  audience: Audience;
 };
 
 export const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
@@ -28,7 +27,6 @@ export const INITIAL_DRAFT: MatchDraft = {
   capacity: 10,
   price: '',
   skillLevel: 'any',
-  audience: 'mixed',
 };
 
 export function capacityRange(playersPerSide: number): { min: number; max: number } {
@@ -80,7 +78,6 @@ export function buildMatch(draft: MatchDraft, id: string, now: Date = new Date()
     capacity: draft.capacity,
     participantIds: [CURRENT_USER_ID],
     skillLevel: draft.skillLevel,
-    audience: draft.audience,
     pricePerPlayer: Number(draft.price),
     joinPolicy: 'auto',
   };

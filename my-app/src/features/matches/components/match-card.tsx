@@ -44,7 +44,7 @@ export function MatchCard({ match, pitch, onPress, tag, priceLabel }: Props) {
             {pitch ? `${t(pitch.name)} · ${t(pitch.area)}` : tr('location.unknown')}
           </Text>
           <Text style={[styles.meta, { color: theme.textMuted }]}>
-            {tr('format', { n: match.playersPerSide })} · {tr(`level.${match.skillLevel}`)} · {tr(`audience.${match.audience}`)}
+            {tr('format', { n: match.playersPerSide })} · {tr(`level.${match.skillLevel}`)}
           </Text>
         </View>
       </View>

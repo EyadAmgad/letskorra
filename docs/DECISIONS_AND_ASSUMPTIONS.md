@@ -17,7 +17,7 @@ Status values: **Proposed** (recommended, awaiting your confirmation) · **Open*
 | D-09 | 18+ only | Children's data and safety obligations | Excludes many young players | Proposed, confirm with lawyer |
 | D-10 | Phone verification required to create or join | Accountability | OTP cost and friction | Proposed |
 | D-11 | Arabic and English with RTL from the first screen | Retrofitting RTL is expensive | Slightly slower UI work | Proposed |
-| D-12 | Matches labelled men / women / mixed | Safety and clear expectations | Needs gender on profile | Proposed |
+| D-12 | Men only: no women's or mixed matches, and no audience label | Owner's choice of target (2026-12-23). Replaces the men / women / mixed labels | Leaves out women players | Decided |
 | D-13 | Attendance record instead of star ratings | Objective, less abuse | Organizer marks can be unfair; allow dispute via report | Proposed |
 | D-14 | Guests without accounts occupy spots | Essential for cold start | Guests are unaccountable | Proposed |
 | D-15 | `react-native-maps`; no Places or geocoding APIs | Cost and terms | Manual venue data | Proposed |
@@ -69,7 +69,7 @@ Status values: **Proposed** (recommended, awaiting your confirmation) · **Open*
 **Needed before Phase 2**
 
 6. Is 18+ acceptable for launch?
-7. Should women-only matches be visible only to women? (Gender is self-declared, so this is not a strong safeguard.)
+7. ~~Should women-only matches be visible only to women?~~ Answered 2026-12-23: the app is for men only (D-12).
 8. Is Android-only acceptable for the first pilot?
 9. Phone verification by WhatsApp, SMS, or both?
 

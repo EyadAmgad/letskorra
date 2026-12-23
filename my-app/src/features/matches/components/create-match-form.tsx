@@ -5,6 +5,7 @@ import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'reac
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { TextField } from '@/components/ui/text-field';
+import { toLatinDigits } from '@/lib/digits';
 import { formatDayChip, formatHour } from '@/lib/format';
 import { StringKey, tr } from '@/lib/i18n';
 import { Pitch, SAMPLE_PITCHES } from '@/features/pitches';
@@ -12,14 +13,13 @@ import { radius, spacing, typography } from '@/theme';
 import { useTheme } from '@/theme/use-theme';
 
 import { buildMatch, capacityRange, firstInvalidStep, HOURS, INITIAL_DRAFT, MatchDraft, stepErrors, validateDraft } from '../model/draft';
-import { Audience, SkillLevel } from '../types';
+import { SkillLevel } from '../types';
 import { MatchCard } from './match-card';
 import { PitchOption } from './pitch-option';
 
 const STEPS: StringKey[] = ['step.where', 'step.when', 'step.who'];
 const DAY_OFFSETS = [0, 1, 2, 3, 4, 5, 6];
 const LEVELS: SkillLevel[] = ['any', 'beginner', 'intermediate', 'advanced'];
-const AUDIENCES: Audience[] = ['mixed', 'men', 'women'];
 
 export function CreateMatchForm({ onSubmit }: { onSubmit: (draft: MatchDraft) => void }) {
   const theme = useTheme();
@@ -152,7 +152,7 @@ export function CreateMatchForm({ onSubmit }: { onSubmit: (draft: MatchDraft) =>
             <TextField
               label={tr('create.price')}
               value={draft.price}
-              onChangeText={(price) => update({ price })}
+              onChangeText={(price) => update({ price: toLatinDigits(price) })}
               placeholder={tr('create.pricePlaceholder')}
               keyboardType="numeric"
               error={errors.price && tr(errors.price)}
@@ -161,12 +161,6 @@ export function CreateMatchForm({ onSubmit }: { onSubmit: (draft: MatchDraft) =>
             <Group label={tr('fact.level')}>
               {LEVELS.map((l) => (
                 <Chip key={l} label={tr(`level.${l}`)} selected={draft.skillLevel === l} onPress={() => update({ skillLevel: l })} />
-              ))}
-            </Group>
-
-            <Group label={tr('create.who')}>
-              {AUDIENCES.map((a) => (
-                <Chip key={a} label={tr(`audience.${a}`)} selected={draft.audience === a} onPress={() => update({ audience: a })} />
               ))}
             </Group>
 

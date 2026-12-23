@@ -28,8 +28,8 @@ Related: [PRODUCT_REQUIREMENTS](PRODUCT_REQUIREMENTS.md) · [DECISIONS_AND_ASSUM
 | Screens | Home with filters; match details with join, leave and share; Create in three steps; My Matches; Pitches with call, WhatsApp and directions; Profile; side menu; How it works; About |
 | Design | Phases A–D built: blue and red theme, light and dark, icons, side menu, cards, the three-step Create |
 | Languages | English and Arabic. Expo Go ignores forced right-to-left; the screens set `direction` themselves |
-| Checks | `tsc` and `expo-doctor` pass; the browser walkthrough covers Create only |
-| Not present | Tests, lint, CI, iOS bundle ID, an EAS `development` profile, and a git history (one commit; 63 uncommitted changes; `docs/` is outside any repository) |
+| Checks | `tsc` and `expo-doctor` pass; the browser walkthrough covers mostly Create |
+| Not present | Tests, lint, CI, iOS bundle ID, and an EAS `development` profile |
 
 ### 1.2 Design rules (kept)
 
@@ -93,9 +93,9 @@ Demo rules (unchanged until Part 2): features in `src/features/<name>/`, routes 
 | Area | MVP features |
 |---|---|
 | Account | **Phone-number sign-in only** (P-01); browsing without an account; onboarding (language, area, two value screens, skippable); account deletion |
-| Profile | Name, birth date (18+), gender (for men / women / mixed matches), positions, self-rated level with plain-language descriptions, area; initials avatar (P-03) |
+| Profile | Name, birth date (18+), positions, self-rated level with plain-language descriptions, area; initials avatar (P-03) |
 | Pitches | Curated directory with list and map, details, "last verified" date, call / WhatsApp / directions, "report wrong info", "create match here" |
-| Discovery | List with filters: date, time of day, format, level, audience, has spots, area or distance; honest empty states with "Create one" and "Notify me" |
+| Discovery | List with filters: date, time of day, format, level, has spots, area or distance; honest empty states with "Create one" and "Notify me" |
 | Create and manage | Three-step Create; kick-off 00:00–23:30 in 30-minute steps, 60/90/120 min; public or link-only; auto-join or approval; price and payment method; notes; WhatsApp group link; edit with change rules; cancel with a reason; **repeat with the same roster** |
 | Roster | Join, request, approve, reject, leave (late-cancel warning), waitlist, guests by name, remove; capacity never exceeded |
 | Coordination | Share link with WhatsApp preview and app links; push and in-app notifications; reminders 24 h and 2 h before; area alerts (opt-in, at most 2 a day); T−3 h "match not full" prompt to the organizer |
@@ -452,7 +452,7 @@ Coverage goal: every domain rule and every authorization path, with no blanket p
 | R-09 | Arabic and right-to-left bugs found late | Medium | Medium | Test on development builds, not Expo Go; Arabic in every checklist |
 | R-10 | iOS untested (Windows-only setup) | Medium | Medium | TestFlight on a real iPhone from Phase 0B; push trial on iOS |
 | R-11 | Over-booking or a double join under load | Low | High | Row lock, a unique active participation, concurrency tests |
-| R-12 | Harassment, especially in women-only matches | Medium | High | Block and report, approval mode, hidden phone numbers, a moderation response time |
+| R-12 | Harassment | Medium | High | Block and report, approval mode, hidden phone numbers, a moderation response time |
 | R-13 | Drive C full breaks tools or Docker | High | Medium | Caches and Docker data on drive A; cloud development database |
 | R-14 | An Expo SDK upgrade breaks libraries | Medium | Medium | Upgrade at the start of a phase; `expo-doctor`; few native libraries |
 | R-15 | Lost work | Low after E1 | High | One repository, pushed daily |
@@ -462,7 +462,7 @@ Coverage goal: every domain rule and every authorization path, with no blanket p
 1. Approve P-01 (phone-only sign-in) and P-02 (Hono instead of NestJS)?
 2. P-07: keep the side menu or move to five tabs in the product?
 3. P-04: are matches at unlisted places (school pitches, beaches) common enough in the pilot area to need custom locations in the MVP?
-4. Should women-only matches be visible only to women (gender is self-declared)?
+4. ~~Should women-only matches be visible only to women?~~ Answered 2026-12-23: the app is for men only (D-12).
 5. Is an Android-only first pilot acceptable, with iOS following in the first update?
 6. OTP channel: WhatsApp, SMS, or both (after the 0A quotes)?
 7. Waitlist cut-off: is 3 hours right for the pilot area?
