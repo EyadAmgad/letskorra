@@ -1,0 +1,7 @@
+# Recreate: conda create -p ./.conda --file conda-win-64.lock
+# This file may be used to create an environment using:
+# $ conda create --name <env> --file <this file>
+# platform: win-64
+# created-by: conda 25.9.1
+@EXPLICIT
+https://conda.anaconda.org/conda-forge/win-64/nodejs-22.24.0-h80d1838_0.conda#ddabbe71114e35ab41a79e909f06d8a9
