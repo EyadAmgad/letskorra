@@ -1,7 +1,11 @@
 # LetsKorra — Roadmap Review
 
+> Both reviews are about the public-product plan, now in [FULL_PRODUCT_PLAN.md](FULL_PRODUCT_PLAN.md). The app is now for friends only (2026-12-23).
+
 Date: 2026-12-23 · Reviewed: [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) as of 2026-12-21, the other planning docs in `docs/`, and the app in `my-app/`.
 The improved plan is in the new [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md). This file explains why it changed.
+
+> Sections A and B are the first review. Their section numbers refer to the roadmap as it was then. The [second review](#second-review--2026-12-23) at the end is the current one.
 
 ## A. Executive review
 
@@ -161,3 +165,75 @@ Each of these will cause a dispute in the pilot:
 **B24. The product name is still open, and the brief uses the rejected one.** High, because it blocks store uploads.
 - *Problem:* the brief says "Yala-Shoot", which D-01 rejected because it collides with a sports-piracy brand. The folder is still `yala-shoot`. The app ID `com.letskorra.app` cannot change after the first store upload, and clearance is still open.
 - *Fix:* name clearance is the first item in Phase 0A and a gate before any store upload. Rename the folder when convenient.
+
+---
+
+# Second review — 2026-12-23
+
+A second pass over the revised roadmap, checked against the code after Phase E tasks E1 to E4. The first review fixed hygiene and scope. This one questions the **order of work and the core bet**. The new plan is in [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md).
+
+**Verdict:** the plan was well engineered and aimed at the wrong moment. It would have delivered a solid app in month 5 and only then asked whether anyone prefers it to WhatsApp.
+
+## Roast
+
+**C1. The riskiest assumption was tested last.** Critical.
+- *Problem:* the risk register rates "WhatsApp is good enough" High/High, yet real organizers first touched the product at the pilot, after about 20 weeks of work.
+- *Consequence:* months spent on discovery, alerts and moderation for a loop nobody may repeat.
+- *Fix:* organizer loop first, a 3-week alpha after about 9 weeks of work, and gates that can stop the project (P-11).
+
+**C2. Joining was harder than the thing it replaces.** Critical.
+- *Problem:* a friend had to install an app, wait for a code, and enter a birth date, to say "I'm in". On WhatsApp that is one message. The docs also admit that a match is lost when someone installs from a link.
+- *Consequence:* the organizer ends up typing guests in by hand, which is the job the app promised to remove.
+- *Fix:* join from the web page with a first name (P-09). It also gives iPhone users a way in from day one.
+
+**C3. Sign-in cost was never calculated.** High.
+- *Problem:* "OTP cost" appeared as a risk with no number. Twilio lists $0.3959 per SMS to Egypt. Thirteen friends joining one match would cost about $5, and 1,000 codes about $400.
+- *Fix:* WhatsApp codes first, SMS as fallback, no code for private matches (P-01, P-09).
+
+**C4. Curated pitches only would lose the first organizers.** High.
+- *Problem:* if an organizer's regular pitch is not among the 30 listed, they cannot create their match.
+- *Fix:* a typed place for private matches; curated pitches for public ones (P-04).
+
+**C5. Who-has-paid came last.** High.
+- *Problem:* collecting money is one of the five pains in the product brief, and payment marks were in Phase 2C, just before launch.
+- *Fix:* moved to Phase 1. It costs little and organizers feel it every week.
+
+**C6. Location technology for one neighbourhood.** Medium.
+- *Problem:* PostGIS, a map library, a Google key and a location permission, to sort about 30 pitches in one area.
+- *Fix:* an area list and a Directions button (P-05, P-10). This also removes the most sensitive data from the legal question.
+
+**C7. Clock changes were mentioned, not specified.** Medium.
+- *Problem:* Egypt's clocks change at midnight between Thursday and Friday, which is peak football time. In 2027, 00:00–00:59 on Friday 30 April does not exist, and 23:00–23:59 on Thursday 28 October happens twice (checked with the time-zone database).
+- *Fix:* exact acceptance tests in Phase 1.
+
+**C8. The calendar was ignored.** Medium.
+- *Problem:* "4–5 months" from January lands in June: exams and an empty campus, if the pilot area is a campus.
+- *Fix:* choose area and season together (R-15).
+
+**C9. No plan for running it alone.** Medium.
+- *Problem:* backups and alerts were listed, but not who is awake on Thursday at 22:00.
+- *Fix:* section 2.8: reliability targets, a deploy freeze at peak time, kill switches, a runbook.
+
+**C10. Store rules were incomplete.** Medium.
+- *Problem:* Google Play also requires a **web page** for account deletion; the plan had only the in-app path. Apple requires a content filter and contact details beside report and block. Automatic build numbers were missing.
+- *Fix:* section 2.6, a side-by-side iOS and Android plan.
+
+**C11. The finished demo breaks its own UX rules.** Low, and cheap to fix.
+- Screens opened from a link have no back button, which matters once the web link is public.
+- Filter and choice chips are about 38 px high; the rule is 44.
+- On the web at phone width, the fourth tab is cut off ("My Matche").
+- Leaving a match asks for no confirmation.
+- *Fix:* Phase E tasks E10 and E11.
+
+**C12. A tool change with no problem behind it.** Low. pnpm was planned although npm works. Fix: npm workspaces (P-12).
+
+## What was right and stays
+
+One API with the rules on the server; the roster lock; Postgres constraints; Hono; no chat, payments, ratings or photos in the MVP; the booking gate; Arabic first; testing from the foundation phase; the store and force-update discipline.
+
+## What this review could not confirm
+
+- **Data protection law:** two law-firm pages refused automated reading; the points in Phase 0A come from search summaries. A lawyer must answer them.
+- **WhatsApp code prices:** third-party lists disagree (about $0.004 to $0.065). Get a quote.
+- **Estimates** are judgement, not measurement.
+- **Demand:** nothing here shows that organizers want this. Only the interviews and the alpha can.
