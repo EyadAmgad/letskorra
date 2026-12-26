@@ -48,15 +48,20 @@ of every screen (93 checks), `tsc` and `expo-doctor` clean. The rest is now in t
 
 | Step | Status |
 |---|---|
-| 1 Small fixes | **Next** |
-| 2 Share matches between phones (Supabase) | Not started; needs the user's Supabase account |
+| 1 Small fixes | Built 2026-12-23, checked in the browser only |
+| 2 Share matches between phones (Supabase) | **Next**; needs the user's Supabase account |
 | 3 WhatsApp list, repeat, who paid, guests, real pitches | Not started; needs the user's real pitches |
 | 4 Web link and APK for friends | Not started; needs the user's Expo account |
+
+Step 1 notes:
+- The web has its own bottom tab bar (`(tabs)/_layout.web.tsx`); phones keep the system one. Add a new tab to both files.
+- Screens opened from a link show Home instead of Back (`app/_layout.tsx`).
+- Leaving asks inside the match screen, because `Alert` does nothing on the web.
+- To check on a phone: the Home button from a link, and Latin names in Arabic.
 
 Men only (user's choice, 2026-12-23): the audience field, its labels and the women's sample match and players are removed.
 
 ## Open items
 
-- A screen opened straight from a link or after a refresh has no back button (match, Profile, How it works, About). Roadmap step 1.
-- In Arabic, Latin text such as `LetsKorra` on About and a Latin name in the side menu aligns left (seen on web).
-- `docs/screenshots/create.png` shows the old one-page form (replace in Phase E).
+- The GitHub repository is going public for the user's resume (asked 2026-12-23): never commit keys, the group code, or friends' names and phone numbers.
+- README and its screenshots were refreshed 2026-12-23; update them when the look or features change.

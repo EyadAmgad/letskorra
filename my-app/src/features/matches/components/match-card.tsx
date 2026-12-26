@@ -64,7 +64,8 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', gap: spacing.md },
   // minWidth 0 lets long titles wrap instead of pushing the card wider.
   info: { flex: 1, minWidth: 0, gap: 2 },
-  title: typography.heading,
+  // The box sits at the start side, so a Latin title lines up in Arabic too.
+  title: { ...typography.heading, alignSelf: 'flex-start' },
   time: typography.label,
   meta: typography.caption,
   bottom: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },

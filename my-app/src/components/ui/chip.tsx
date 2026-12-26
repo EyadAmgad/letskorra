@@ -23,6 +23,6 @@ export function Chip({ label, selected, onPress }: Props) {
 }
 
 const styles = StyleSheet.create({
-  chip: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.sm, borderWidth: 1 },
+  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.sm, borderWidth: 1 },
   label: { ...typography.body, fontWeight: '600' },
 });

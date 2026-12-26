@@ -13,7 +13,7 @@ const ROUTES = {
 };
 const BACKGROUND = { light: 'rgb(245, 244, 240)', dark: 'rgb(11, 18, 30)' };
 
-await run('screens', async ({ go, has, text, js, store, shot, check }) => {
+await run('screens', async ({ go, has, until, text, js, store, shot, check }) => {
   await go('/');
   for (const language of ['en', 'ar']) {
     for (const mode of ['light', 'dark']) {
@@ -22,12 +22,17 @@ await run('screens', async ({ go, has, text, js, store, shot, check }) => {
       for (const [name, [url, en, ar]] of Object.entries(ROUTES)) {
         await go(url);
         const problems = [];
-        if (!(await has(language === 'ar' ? ar : en))) problems.push('expected text missing');
+        if (!(await until(name, () => has(language === 'ar' ? ar : en), 3000).catch(() => false))) problems.push('expected text missing');
         if ((await js('document.documentElement.dir')) !== (language === 'ar' ? 'rtl' : 'ltr')) problems.push('wrong direction');
         if (!(await js(`[...document.querySelectorAll('div')].some((e) => getComputedStyle(e).backgroundColor === '${BACKGROUND[mode]}')`))) problems.push('wrong theme');
         const wide = await js('document.documentElement.scrollWidth');
         if (wide > 390) problems.push(`page is ${wide}px wide`);
         const stray = language === 'ar' ? (await text()).replaceAll('LetsKorra', '').match(/[A-Za-z]{2,}/g) : (await text()).match(/[\u0600-\u06ff]+/g);
+        // The switch is the system's own on phones, so its web size is not checked.
+        const small = await js(`__controls().filter((e) => e.getAttribute('role') !== 'switch' && e.getBoundingClientRect().height < 44).map((e) => (e.getAttribute('aria-label') ?? e.innerText) + ' ' + Math.round(e.getBoundingClientRect().height))`);
+        if (small.length) problems.push(`small touch targets: ${small.join(', ')}`);
+        const cut = await js(`__controls().filter((e) => e.getAttribute('role') === 'tab' && (e.getBoundingClientRect().left < 0 || e.getBoundingClientRect().right > innerWidth)).map((e) => e.innerText)`);
+        if (cut.length) problems.push(`tabs cut off: ${cut.join(', ')}`);
         if (stray) problems.push(`other language: ${stray.join(', ')}`);
         check(`${name} ${language} ${mode}`, problems.length === 0, problems);
         await shot(`${language}-${mode}-${name}`);

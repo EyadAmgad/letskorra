@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import { ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -24,6 +24,7 @@ export function MatchDetails({ matchId }: { matchId: string }) {
   const match = useMatchesStore((s) => s.matches.find((m) => m.id === matchId));
   const join = useMatchesStore((s) => s.join);
   const leave = useMatchesStore((s) => s.leave);
+  const [askingToLeave, setAskingToLeave] = useState(false);
 
   if (!match) return <Text style={[styles.message, { color: theme.textMuted }]}>{tr('match.missing')}</Text>;
 
@@ -47,6 +48,11 @@ export function MatchDetails({ matchId }: { matchId: string }) {
     });
 
   const note = !upcoming ? tr('match.ended') : organizer ? tr('match.organizing') : null;
+
+  const confirmLeave = () => {
+    setAskingToLeave(false);
+    leave(match.id);
+  };
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background, direction: getDirection() }]}>
@@ -127,23 +133,36 @@ export function MatchDetails({ matchId }: { matchId: string }) {
             </Text>
           </View>
           {note ? <Text style={{ color: theme.textMuted }}>{note}</Text> : null}
-          <View style={styles.actions}>
-            <Button label={tr('match.shareShort')} icon="share" variant="secondary" onPress={shareMatch} />
-            {note ? null : (
-              <View style={styles.main}>
-                {joined ? (
-                  <Button label={tr('match.leave')} variant="danger" onPress={() => leave(match.id)} />
-                ) : (
-                  <Button
-                    label={tr(spots > 0 ? 'match.join' : 'match.isFull')}
-                    variant="accent"
-                    disabled={spots === 0}
-                    onPress={() => join(match.id)}
-                  />
-                )}
+          {/* Asked here and not in a system alert, which does nothing on the web. */}
+          {askingToLeave ? (
+            <>
+              <Text accessibilityLiveRegion="polite" style={{ color: theme.text, fontWeight: '600' }}>{tr('match.leaveAsk')}</Text>
+              <View style={styles.actions}>
+                <Button label={tr('match.leaveYes')} variant="danger" onPress={confirmLeave} />
+                <View style={styles.main}>
+                  <Button label={tr('match.leaveNo')} onPress={() => setAskingToLeave(false)} />
+                </View>
               </View>
-            )}
-          </View>
+            </>
+          ) : (
+            <View style={styles.actions}>
+              <Button label={tr('match.shareShort')} icon="share" variant="secondary" onPress={shareMatch} />
+              {note ? null : (
+                <View style={styles.main}>
+                  {joined ? (
+                    <Button label={tr('match.leave')} variant="danger" onPress={() => setAskingToLeave(true)} />
+                  ) : (
+                    <Button
+                      label={tr(spots > 0 ? 'match.join' : 'match.isFull')}
+                      variant="accent"
+                      disabled={spots === 0}
+                      onPress={() => join(match.id)}
+                    />
+                  )}
+                </View>
+              )}
+            </View>
+          )}
         </View>
       </View>
     </View>
@@ -169,7 +188,7 @@ const styles = StyleSheet.create({
   message: { textAlign: 'center', marginTop: spacing.xl },
   hero: { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
   heroText: { flex: 1, minWidth: 0, gap: spacing.xs },
-  title: typography.title,
+  title: { ...typography.title, alignSelf: 'flex-start' },
   section: { borderRadius: radius.md, borderWidth: 1, padding: spacing.md, gap: spacing.xs },
   sectionTitle: typography.label,
   strong: typography.heading,

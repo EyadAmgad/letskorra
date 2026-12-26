@@ -6,6 +6,7 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { Button } from '@/components/ui/button';
+import { HomeButton } from '@/components/ui/home-button';
 import { useMatchesStore } from '@/features/matches';
 import { useProfileStore } from '@/features/profile';
 import { tr, useLanguageStore } from '@/lib/i18n';
@@ -64,7 +65,11 @@ export default function RootLayout() {
         {/* Changing the key redraws every screen in the new language. */}
         <GestureHandlerRootView key={language} style={[styles.root, { direction }]}>
           <StatusBar style={isDark ? 'light' : 'dark'} />
-          <Stack>
+          {/* The first screen in the stack has no back button. canGoBack() is not up to date here right after a push. */}
+          <Stack
+            screenOptions={({ navigation, route }) =>
+              navigation.getState().routes[0]?.key === route.key ? { headerLeft: () => <HomeButton /> } : {}
+            }>
             <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
             <Stack.Screen name="profile" options={{ title: tr('profile.title') }} />
             <Stack.Screen name="how-it-works" options={{ title: tr('menu.howItWorks') }} />

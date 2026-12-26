@@ -1,6 +1,6 @@
 import { useNavigation } from 'expo-router';
 import { ReactNode } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { getDirection, tr } from '@/lib/i18n';
@@ -45,8 +45,7 @@ export function Screen({ title, children, scroll = false }: { title: string; chi
 }
 
 const styles = StyleSheet.create({
-  // On web the tab bar floats over the top of the screen.
-  container: { flex: 1, paddingTop: Platform.OS === 'web' ? 72 : spacing.md, paddingBottom: spacing.md, gap: spacing.md, width: '100%', maxWidth: 640, marginHorizontal: 'auto' },
+  container: { flex: 1, paddingTop: spacing.md, paddingBottom: spacing.md, gap: spacing.md, width: '100%', maxWidth: 640, marginHorizontal: 'auto' },
   scrollContent: { paddingHorizontal: spacing.md, paddingBottom: spacing.xl, gap: spacing.md },
   body: { flex: 1, paddingHorizontal: spacing.md, gap: spacing.md },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.md, gap: spacing.md },

@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   // Cancels the screen's side padding, so the scrollbar sits at the edge and not over the fields.
   form: { flex: 1, gap: spacing.md, marginHorizontal: -spacing.md },
   steps: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.md },
-  stepTab: { flex: 1, gap: spacing.xs },
+  stepTab: { flex: 1, minHeight: 44, gap: spacing.xs },
   stepLine: { height: 4, borderRadius: 2 },
   scroll: { flex: 1 },
   fields: { paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.lg },

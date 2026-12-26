@@ -4,6 +4,9 @@ type Names = Exclude<SymbolViewProps['name'], string>;
 
 // SF Symbols on iOS, Material Symbols on Android and web.
 const ICONS = {
+  home: { ios: 'house', android: 'home', web: 'home' },
+  calendar: { ios: 'calendar', android: 'event', web: 'event' },
+  addCircle: { ios: 'plus.circle', android: 'add_circle', web: 'add_circle' },
   time: { ios: 'clock', android: 'schedule', web: 'schedule' },
   place: { ios: 'mappin.and.ellipse', android: 'location_on', web: 'location_on' },
   people: { ios: 'person.2', android: 'group', web: 'group' },

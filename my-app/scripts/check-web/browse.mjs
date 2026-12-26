@@ -29,6 +29,7 @@ await run('browse', async (page) => {
 
   // Join, leave and share
   await click('Quick 5s');
+  check('Opened from Home, a match has Back and not Home', !(await has('Home')) && (await js(`__controls().some((e) => /back/i.test(e.getAttribute('aria-label') ?? ''))`)), await js(`__controls().slice(0, 4).map((e) => e.getAttribute('aria-label') ?? e.innerText)`));
   check('A card opens its details', (await path()) === '/matches/m3' && (await has('Players (6/10)', 'Open spots: 4', 'Join match')));
   await click('Share');
   const shared = await js('__shared');
@@ -55,6 +56,11 @@ await run('browse', async (page) => {
 
   await go('/matches/m3');
   await click('Leave match');
+  check('Leaving asks first', (await has('Leave this match?', 'Players (7/10)')), await page.text());
+  await shot('3b-leave-asks');
+  await click('Stay');
+  check('Stay keeps you in', (await has('Players (7/10)', 'Leave match')) && !(await has('Leave this match?')));
+  await click('Leave match'); await click('Yes, leave');
   check('Leaving removes you', (await has('Players (6/10)', 'Join match')) && !(await has('Leave match')));
   await go('/my-matches');
   check('Leaving survives a reload and empties Upcoming', (await cards()).length === 0 && (await has('You have no upcoming matches.')));
@@ -64,6 +70,14 @@ await run('browse', async (page) => {
   check('A full match cannot be joined', (await has('Players (10/10)', 'Match is full')) && !(await has('Leave match')));
   await go('/matches/nope');
   check('An unknown match says so', await has('This match no longer exists.'));
+
+  // Screens opened from a link
+  for (const url of ['/matches/m1', '/profile', '/how-it-works', '/about']) {
+    await go(url);
+    await click('Home');
+    const home = await page.until('Home', async () => (await path()) === '/' && (await has('Matches near you')), 3000).catch(() => false);
+    check(`${url} opened from a link leads Home`, home, await path());
+  }
 
   // Pitches
   await go('/');
@@ -111,6 +125,8 @@ await run('browse', async (page) => {
   await click('فتح القائمة');
   const x = await js(`(() => { const r = __find('English').getBoundingClientRect(); return r.x + r.width / 2; })()`);
   check('The Arabic menu opens from the right', x > 195, x);
+  const gap = await js(`(() => { const e = [...document.querySelectorAll('div')].find((d) => d.childElementCount === 0 && d.textContent === 'Karim Test'); return innerWidth - e.getBoundingClientRect().right; })()`);
+  check('A Latin name lines up on the right in Arabic', gap >= 0 && gap < 40, gap);
   await shot('6-menu-ar');
   await click('English');
   await go('/');

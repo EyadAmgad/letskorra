@@ -11,7 +11,7 @@ export default function AboutScreen() {
 
   return (
     <Page>
-      <Text style={[typography.title, { color: theme.text }]}>LetsKorra</Text>
+      <Text style={[typography.title, { color: theme.text, alignSelf: 'flex-start' }]}>LetsKorra</Text>
       <Text style={[typography.body, { color: theme.text }]}>{tr('about.body')}</Text>
       <Text style={[typography.body, { color: theme.textMuted }]}>{tr('about.demo')}</Text>
       <Text style={[typography.caption, { color: theme.textMuted }]}>

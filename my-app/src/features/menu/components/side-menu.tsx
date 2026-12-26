@@ -78,7 +78,8 @@ function Item({ icon, label, onPress }: { icon: IconName; label: string; onPress
 
 const styles = StyleSheet.create({
   header: { backgroundColor: brand.navy, padding: spacing.lg, gap: spacing.xs, marginBottom: spacing.sm },
-  name: { ...typography.title, color: brand.onNavy },
+  // The box sits at the start side, so a Latin name lines up in Arabic too.
+  name: { ...typography.title, alignSelf: 'flex-start', color: brand.onNavy },
   detail: { ...typography.body, color: brand.onNavyMuted },
   rule: { width: 28, height: 4, borderRadius: 2, backgroundColor: brand.red, marginTop: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 52, paddingHorizontal: spacing.lg },
